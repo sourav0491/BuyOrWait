@@ -10,3 +10,4 @@ wheels/
 .venv
 .env
 priceagents.code-workspace
+business-launch-tips.md
