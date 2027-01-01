@@ -32,8 +32,9 @@ async def test_cost_guard_accumulates_tokens_cost_and_latency() -> None:
     )
 
     run_1 = uuid4()
-    await guard.on_llm_start({}, ["prompt 1"], run_id=run_1, 
-                             invocation_params={"model": "test-model"})
+    await guard.on_llm_start(
+        {}, ["prompt 1"], run_id=run_1, invocation_params={"model": "test-model"}
+    )
     await guard.on_llm_end(_make_llm_result(1_000, 500), run_id=run_1)
 
     # Expected cost: (1000 * 1.0 + 500 * 2.0) / 1_000_000 = $0.002
@@ -41,7 +42,7 @@ async def test_cost_guard_accumulates_tokens_cost_and_latency() -> None:
     assert guard.total_input_tokens == 1_000
     assert guard.total_output_tokens == 500
     assert guard.total_cost_usd == pytest.approx(0.002)
-    assert run_1 in guard.latencies_ms 
+    assert run_1 in guard.latencies_ms
 
 
 async def test_cost_guard_raises_when_budget_exceeded() -> None:
@@ -54,15 +55,17 @@ async def test_cost_guard_raises_when_budget_exceeded() -> None:
 
     for _ in range(2):
         rid = uuid4()
-        await guard.on_llm_start({}, ["p"], run_id=rid, 
-                                 invocation_params={"model": "expensive-model"})
+        await guard.on_llm_start(
+            {}, ["p"], run_id=rid, invocation_params={"model": "expensive-model"}
+        )
         await guard.on_llm_end(_make_llm_result(400, 0), run_id=rid)
 
     assert guard.total_cost_usd == pytest.approx(0.008)
 
     rid_3 = uuid4()
-    await guard.on_llm_start({}, ["p"], run_id=rid_3, 
-                             invocation_params={"model": "expensive-model"})
+    await guard.on_llm_start(
+        {}, ["p"], run_id=rid_3, invocation_params={"model": "expensive-model"}
+    )
     with pytest.raises(BudgetExceededError, match="exceeded cap"):
         await guard.on_llm_end(_make_llm_result(400, 0), run_id=rid_3)
 

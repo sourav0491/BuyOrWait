@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 
 # trivial schemas
 
+
 class DebateSpeaker(StrEnum):
     BUY_NOW = "buy_now"
     WAIT_FOR_DROP = "wait_for_drop"
@@ -35,6 +36,7 @@ class PricePoint(BaseModel):
 
 # shared schemas
 
+
 class DropForecast(BaseModel):
     expected_price: float | None = Field(default=None, gt=0)
     window_days: tuple[int, int] | None = None  # (min_days, max_days), e.g., (7, 14)
@@ -45,13 +47,14 @@ class DropForecast(BaseModel):
         if self.window_days is not None:
             low, high = self.window_days
             if low < 1 or high < low:
-                raise ValueError("window_days must be (min_days, max_days) " \
-                " 1 <= min_days <= max_days")
+                raise ValueError(
+                    "window_days must be (min_days, max_days)  1 <= min_days <= max_days"
+                )
         return self
 
 
-
 # Analyst report related schemas
+
 
 class OfferItem(BaseModel):
     site: str
@@ -105,7 +108,9 @@ class DealSentimentReport(BaseModel):
     source_urls: list[str] = Field(default_factory=list)
     summary: str
 
+
 # Debate related schemas
+
 
 class DebateTurn(BaseModel):
     speaker: DebateSpeaker
@@ -149,7 +154,9 @@ class FinalVerdict(BaseModel):
     drop_forecast: DropForecast | None = None
     rationale: str
 
+
 # Daily price monitoring report schemas
+
 
 class DailyLowDeal(BaseModel):
     product_id: str
@@ -160,3 +167,13 @@ class DailyLowDeal(BaseModel):
     previous_365d_low: float = Field(gt=0)
     discount_vs_median_pct: float = Field(ge=0.0, le=100.0)
     url: str
+
+
+class DealPost(BaseModel):
+    """A single deal/forum post fetched by a sentiment vendor."""
+
+    title: str
+    source: str  # e.g., "reddit", "slickdeals"
+    posted_date: date
+    url: str
+    snippet: str = ""

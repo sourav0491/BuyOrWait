@@ -65,12 +65,13 @@ def create_llm(
 
 
 # [T: BaseModel] -> python's way of using generics
-# this function accpets a type which extends BaseModel 
-# So, by using this feature, we can let it leverage multiple types, 
-# while at the time same time providing some restictions by saying 
+# this function accpets a type which extends BaseModel
+# So, by using this feature, we can let it leverage multiple types,
+# while at the time same time providing some restictions by saying
 # we can only pass types which we are extending from BaseModel.
 
-async def ainvoke_structured [T: BaseModel](
+
+async def ainvoke_structured[T: BaseModel](
     llm: BaseChatModel,
     schema: type[T],
     messages: Sequence[BaseMessage],

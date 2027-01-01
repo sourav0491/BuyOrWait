@@ -57,10 +57,10 @@ class CostGuardCallback(AsyncCallbackHandler):
         self.max_cost_usd = max_cost_usd
         self.model_rates = model_rates or DEFAULT_MODEL_RATES
         # why dictionaries?
-        # Langgraph generates an unique ID what we call 
-        # as run_id and invoke it into every llm call. 
-        # In order to distinguish different metadata 
-        # related to different LLM calls we need to store 
+        # Langgraph generates an unique ID what we call
+        # as run_id and invoke it into every llm call.
+        # In order to distinguish different metadata
+        # related to different LLM calls we need to store
         # the details associated with every run_id - hence using dictionaries
         self._start_times: dict[UUID, float] = {}
         self._models: dict[UUID, str] = {}
@@ -75,7 +75,7 @@ class CostGuardCallback(AsyncCallbackHandler):
         self,
         serialized: dict[str, Any],
         prompts: list[str],
-        # everything after this would be interpreted by name not by position like run_id = '' 
+        # everything after this would be interpreted by name not by position like run_id = ''
         *,
         run_id: UUID,
         invocation_params: dict[str, Any] | None = None,
@@ -96,7 +96,7 @@ class CostGuardCallback(AsyncCallbackHandler):
     ) -> None:
         start = self._start_times.pop(run_id, None)
         if start is not None:
-            # time.perf_counter() -> monotonic timer, it can only moves in forward direction, 
+            # time.perf_counter() -> monotonic timer, it can only moves in forward direction,
             # generally used for calculating API latency
             self.latencies_ms[run_id] = (time.perf_counter() - start) * 1000.0
 
